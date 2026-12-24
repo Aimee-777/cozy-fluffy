@@ -1,1 +1,77 @@
 /* 常見問題 */
+
+/* 手機版：依 HTML 的順序由上往下排列 */
+.faq {
+  padding: var(--space-large) 0;
+}
+
+.faq-title {
+  margin: 0 0 var(--space-medium);
+}
+
+.faq-list {
+  margin-bottom: var(--space-medium);
+  border-top: 1px solid var(--color-line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-medium) 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 隱藏 Safari 預設的三角形，改用下方的＋與－ */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "＋";
+}
+
+/* 展開時，<details> 會自動加上 open 屬性 */
+.faq-item[open] summary::after {
+  content: "－";
+}
+
+.faq-item p {
+  margin: 0 0 var(--space-medium);
+  color: var(--color-muted);
+}
+
+.faq-more {
+  color: inherit;
+}
+
+/* 桌機版：左側是標題與連結，右側是題目。768px 是暫定值 */
+@media (min-width: 768px) {
+  .faq {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "title list"
+      "more  list";
+    column-gap: var(--space-large);
+  }
+
+  .faq-title {
+    grid-area: title;
+  }
+
+  .faq-list {
+    grid-area: list;
+  }
+
+  .faq-more {
+    grid-area: more;
+    justify-self: start;
+    align-self: start;
+  }
+}
