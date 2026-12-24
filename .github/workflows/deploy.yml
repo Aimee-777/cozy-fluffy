@@ -1,0 +1,39 @@
+# 推送到 deploy 分支時，把網站發佈到 GitHub Pages。設定步驟見開發計畫的 FE-08。
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ['deploy']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      # 只發佈網站需要的檔案，不包含 docs/ 等開發文件
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html css js images _site/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

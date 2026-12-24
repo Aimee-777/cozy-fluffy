@@ -1,0 +1,60 @@
+/* 全頁共用的設定。顏色、字級與間距都是暫定值，在 FE-03 決定。 */
+
+:root {
+  --color-text: #2b2b2b;
+  --color-muted: #5f5f5f;
+  --color-line: #d0d0d0;
+  --color-background: #ffffff;
+
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 40px;
+}
+
+/* 讓寬度包含內距與邊框，計算尺寸時比較直覺 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-medium);
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 用鍵盤操作時，標示目前的位置 */
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 0;
+}
+
+/* 畫面上看不到，但鍵盤與螢幕閱讀器仍可使用（FE-06 的 checkbox 與 radio） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 使用者沒有要求減少動態效果時，才使用平滑捲動 */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
